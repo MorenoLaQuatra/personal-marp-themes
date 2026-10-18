@@ -38,6 +38,11 @@ class CommunityTalksTheme(unittest.TestCase):
         self.assertNotRegex(self.css, r'border-left\s*:|border-right\s*:')
         self.assertNotRegex(self.css, r'blockquote::before\s*\{[^}]*content:\s*"\\201C"')
 
+    def test_visual_story_layouts(self):
+        for selector in ('section.story', '.story-grid', '.image-slot', '.big-line', '.project-row', '.chat-line'):
+            self.assertIn(selector, self.css)
+        self.assertRegex(self.css, r'\.image-slot\s*\{[^}]*height:\s*360px;')
+
     def test_legible_contrast(self):
         tokens = dict(re.findall(r'--([\w-]+):\s*(#[0-9a-fA-F]{6})', self.css))
         for fg, bg in [('ink', 'paper'), ('muted', 'paper'), ('blue', 'paper'),

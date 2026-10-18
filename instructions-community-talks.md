@@ -25,6 +25,25 @@ Il tema importa soltanto `default`, integrato in MARP. Non usa font remoti.
 - `.event-logo`: logo della copertina.
 - `.license`: licenza della copertina.
 
+## Layout per un racconto visuale
+
+Applicare `<!-- _class: story -->` alle slide divulgative: corpo a 32px.
+
+- `.big-line`: una frase a 58px, non un paragrafo da leggere.
+- `.giant-word`: una sola sigla o parola grande.
+- `.story-grid`: testo breve a sinistra e spazio immagine a destra.
+- `.sidecopy`: testo grande nella colonna laterale.
+- `.image-slot`: riquadro da 360px con descrizione dell'immagine da inserire.
+- `.two-choices`: due alternative con etichette esplicite.
+- `.project-row`: tre progetti, nome e un solo ruolo ciascuno.
+- `.chat-line`: una richiesta concreta, con testo fittizio o chiaramente attribuito.
+- `.paper`: un documento breve usato come esempio.
+
+Mettere spiegazioni, eccezioni e battute facoltative nelle note. Alternare le
+composizioni: non una tabella per ogni confronto e non una frase-slogan su ogni
+slide. Le immagini mancanti possono essere lasciate come spazi intenzionali,
+con un elenco separato di cosa inserire; non usare percorsi rotti come segnaposto.
+
 ## Accessibilità e stile
 
 Bianco, blu e ambra come colori principali. Il colore non deve essere l'unico
