@@ -41,6 +41,14 @@ class LinuxDayEnnaTheme(unittest.TestCase):
             holder = 'Mozilla Foundation' if name == 'OFL-FiraSans.txt' else 'Mozilla Corporation'
             self.assertIn(holder, text)
 
+    def test_visible_header_above_body(self):
+        rules = re.findall(r'(?m)^header\s*\{([^}]+)\}', self.css)
+        self.assertTrue(rules)
+        self.assertIn('display: block;', rules[-1])
+        self.assertIn('position: absolute;', rules[-1])
+        self.assertIn('top: 20px;', rules[-1])
+        self.assertIn('font-size: 15px;', rules[-1])
+
     def test_layout_contract(self):
         for item in ('.split', '.sources', '.asset-frame', '.image-slot', 'section.cover', 'section.harnesses', 'footer img'):
             self.assertIn(item, self.css)
