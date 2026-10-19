@@ -36,10 +36,11 @@ style: |
   section {
     background-image: url('assets/background.png');
   }
-footer: '<img src="assets/linuxenna-logo.png" alt="LinuxEnna"><span>Speaker · Event</span>'
+header: '<span>Speaker · Event</span>'
+footer: '<img src="assets/linuxenna-logo.png" alt="LinuxEnna">'
 ```
 
-Keep these assets beside the slide source. The theme positions the small footer logo on the left, reserves space for sources and uses large descriptive titles. To force a white slide, apply `<!-- _class: white -->`.
+Keep these assets beside the slide source. The theme puts the speaker/event line in a small header at the upper left and keeps only the logo at the lower left. It reserves separate space for sources and uses large descriptive titles. To force a white slide, apply `<!-- _class: white -->`.
 
 ## Local exports
 
