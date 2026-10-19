@@ -88,6 +88,45 @@ p {
     padding: 15px 20px;
 }
 
+/* Inline Highlighter */
+/* Usage: <span class="highlight">text</span>, optionally with a color variant
+   class: highlight-yellow (default), -green, -blue, -pink, -orange, -gray. */
+.highlight {
+    background-color: #FFED29;
+    color: #1e293b;
+    display: inline;
+    padding: 2px 6px;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.highlight-yellow {
+    background-color: #FFED29;
+}
+
+.highlight-green {
+    background-color: #BBF7D0;
+}
+
+.highlight-blue {
+    background-color: #BFDBFE;
+}
+
+.highlight-pink {
+    background-color: #FBCFE8;
+}
+
+.highlight-orange {
+    background-color: #FED7AA;
+}
+
+.highlight-gray {
+    background-color: #E2E8F0;
+}
+
 /* Images */
 .image-container {
     text-align: center;
