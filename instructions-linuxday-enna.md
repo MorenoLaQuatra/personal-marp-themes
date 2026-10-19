@@ -25,11 +25,13 @@ paginate: true
 
 The six Fira Sans/Fira Mono webfont faces are embedded in the CSS. The remote theme does not depend on another local repository, relative font paths or Google Fonts requests. Font licenses and copyright notices are included in `licenses/fira/`.
 
-## Keep event assets in the deck
+## Self-contained background and event assets
 
-The theme has a white background by default. It deliberately does not publish the event logo or a deck-specific background.
+The default Plexus background is embedded as a PNG data URI in this CSS, alongside the six font faces. No separate image or JavaScript file is required for the theme, PDF export or editor preview. The generated image uses `opacity: 0.1`, `linkDistance: 0.55`, `backgroundOpacity: 0.5`, `gradientAngle: 140` and the supplied generator's other defaults, frozen at t=0.
 
-A deck can set its own local background without changing the published theme:
+Animation is an optional HTML-export enhancement, not something a CSS file can execute. The Linux Day deck inlines its animation library, settings and lifecycle script into its standalone HTML; it needs no CDN or external script. The static embedded background remains the fallback for reduced motion and print.
+
+Event logos are not included in the public theme. A deck can set a different local background when needed:
 
 ```yaml
 style: |
