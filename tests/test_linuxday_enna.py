@@ -49,6 +49,13 @@ class LinuxDayEnnaTheme(unittest.TestCase):
         self.assertIn('top: 20px;', rules[-1])
         self.assertIn('font-size: 15px;', rules[-1])
 
+    def test_vertical_content_centering(self):
+        sections = re.findall(r'(?m)^section\s*\{([^}]+)\}', self.css)
+        self.assertIn('justify-content: center;', sections[-1])
+        for selector in ('.split', '.columns'):
+            rules = re.findall(r'(?m)^' + re.escape(selector) + r'\s*\{([^}]+)\}', self.css)
+            self.assertIn('flex: 0 1 auto;', rules[-1])
+
     def test_layout_contract(self):
         for item in ('.split', '.sources', '.asset-frame', '.image-slot', 'section.cover', 'section.harnesses', 'footer img'):
             self.assertIn(item, self.css)

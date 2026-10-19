@@ -40,7 +40,7 @@ header: '<span>Speaker · Event</span>'
 footer: '<img src="assets/linuxenna-logo.png" alt="LinuxEnna">'
 ```
 
-Keep these assets beside the slide source. The theme puts the speaker/event line in a small header at the upper left and keeps only the logo at the lower left. It reserves separate space for sources and uses large descriptive titles. To force a white slide, apply `<!-- _class: white -->`.
+Keep these assets beside the slide source. The main slide content is vertically centered within the content area; split and column layouts keep their natural height so they do not consume the centering space. The speaker/event header, logo footer, sources and pagination remain fixed. The theme puts the speaker/event line in a small header at the upper left and keeps only the logo at the lower left. It reserves separate space for sources and uses large descriptive titles. To force a white slide, apply `<!-- _class: white -->`.
 
 ## Local exports
 
