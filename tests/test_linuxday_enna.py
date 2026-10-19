@@ -25,10 +25,21 @@ class LinuxDayEnnaTheme(unittest.TestCase):
         self.assertIn('font-family: "Fira Sans";', self.css)
         self.assertIn('font-family: "Fira Mono";', self.css)
 
+    def test_embedded_plexus_background(self):
+        images = re.findall(r'url\("data:image/png;base64,([A-Za-z0-9+/=]+)"\)', self.css)
+        self.assertEqual(len(images), 1, 'Plexus background must be embedded in the theme')
+        png = base64.b64decode(images[0], validate=True)
+        self.assertEqual(png[:8], b'\x89PNG\r\n\x1a\n')
+        self.assertEqual(int.from_bytes(png[16:20], 'big'), 2560)
+        self.assertEqual(int.from_bytes(png[20:24], 'big'), 1440)
+        sections = re.findall(r'(?m)^section\s*\{([^}]+)\}', self.css)
+        self.assertIn('background-image: var(--plexus-background);', sections[-1])
+        self.assertIn('section.white { background-image: none; }', self.css)
+
     def test_no_external_runtime_assets(self):
         urls = re.findall(r'url\("([^"\)]+)"\)', self.css)
         self.assertTrue(urls)
-        self.assertTrue(all(u.startswith('data:font/woff2;base64,') for u in urls))
+        self.assertTrue(all(u.startswith(('data:font/woff2;base64,', 'data:image/png;base64,')) for u in urls))
         self.assertNotIn('background.png', self.css)
         self.assertNotIn('linuxenna-logo.png', self.css)
         self.assertNotIn('/Users/', self.css)
