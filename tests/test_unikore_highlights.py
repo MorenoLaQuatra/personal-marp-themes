@@ -24,7 +24,8 @@ def declarations(selector):
 class HighlightTests(unittest.TestCase):
     def test_default_highlight_is_inline_yellow_and_printable(self):
         rules = declarations(".highlight")
-        self.assertEqual(rules.get("background-color"), "#FFED29")
+        self.assertEqual(rules.get("--marker"), "255, 226, 31")
+        self.assertIn("rgba(var(--marker)", rules.get("background-image", ""))
         self.assertEqual(rules.get("color"), "#1e293b")
         self.assertEqual(rules.get("display"), "inline")
         self.assertEqual(rules.get("box-decoration-break"), "clone")
@@ -32,19 +33,13 @@ class HighlightTests(unittest.TestCase):
         self.assertEqual(rules.get("print-color-adjust"), "exact")
         self.assertEqual(rules.get("-webkit-print-color-adjust"), "exact")
 
-    def test_every_variant_only_overrides_the_background(self):
+    def test_variants_set_distinct_marker_colors(self):
+        colors = []
         for variant in ("yellow", "green", "blue", "pink", "orange", "gray"):
-            rules = declarations(".highlight-%s" % variant)
-            self.assertEqual(
-                list(rules), ["background-color"], "variant %s" % variant
-            )
-            self.assertRegex(rules["background-color"], r"^#[0-9A-Fa-f]{6}$")
-
-    def test_variants_are_distinct_colors(self):
-        colors = [
-            declarations(".highlight-%s" % variant)["background-color"].upper()
-            for variant in ("yellow", "green", "blue", "pink", "orange", "gray")
-        ]
+            body = re.findall(r"\n\.highlight-%s \{([^{}]*)\}" % variant, CSS)
+            self.assertEqual(len(body), 1, variant)
+            self.assertRegex(body[0].strip(), r"^--marker: \d+, \d+, \d+;$")
+            colors.append(body[0].strip())
         self.assertEqual(len(set(colors)), len(colors))
 
     def test_theme_registration_is_intact(self):
@@ -56,7 +51,7 @@ class HighlightTests(unittest.TestCase):
         self.assertEqual(declarations(".example").get("background"), "#f0fdf4")
         self.assertEqual(declarations(".important").get("background"), "#fef2f2")
         self.assertEqual(declarations(".note").get("background"), "#fdf4ff")
-        self.assertEqual(declarations("section").get("font-size"), "24px")
+        self.assertEqual(declarations("section").get("font-size"), "23.5px")
 
     def test_demo_deck_exercises_every_variant(self):
         demo = (Path(__file__).resolve().parents[1] / "unikore-courses-demo.md").read_text()

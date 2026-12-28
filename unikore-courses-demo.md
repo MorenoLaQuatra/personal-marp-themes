@@ -47,3 +47,31 @@ Markdown emphasis keeps working inside the highlight.
 <span class="highlight highlight-blue">A highlighted sentence that is long enough to wrap onto a second line keeps its padding and rounded corners on every line fragment, because the theme sets box-decoration-break to clone.</span>
 
 </div>
+
+---
+
+## Warning and Tables
+
+<div class="warning">
+
+Use `warning` for what must not be missed.
+
+</div>
+
+| Model | Layers | Width |
+|---|---:|---:|
+| Small | 6 | 512 |
+| Large | 12 | 768 |
+
+<div class="table-left">
+
+| Alignment | Class |
+|---|---|
+| Left | `table-left` |
+
+</div>
+
+```python
+def greet(name):
+    return f"Hello, {name}"
+```
